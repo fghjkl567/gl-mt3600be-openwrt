@@ -63,3 +63,37 @@ https://docs.gl-inet.com/router/en/4/faq/debrick/
 Relevant exact-model details: GL-MT3600BE LED pattern (7 blue flashes then
 solid white), static client address 192.168.1.2/24, Web UI at 192.168.1.1,
 and warning that settings/plugins are removed.
+
+
+## Critical distinction: firmware recovery vs. bootloader replacement
+
+GL.iNet publishes a separate procedure titled "Upgrade Uboot version":
+https://docs.gl-inet.com/router/en/4/faq/upgrade_uboot_version/
+
+That procedure uses the distinct URL `http://192.168.1.1/uboot.html` and an actual
+U-Boot binary supplied by GL.iNet support. The vendor explicitly warns that
+this operation is very dangerous: a failed update can permanently brick the
+device with no normal recovery path, and it is generally not recommended.
+
+This is **not** the normal debrick procedure described above.
+
+For this project:
+- Normal recovery uses the root page `http://192.168.1.1/` and a model-specific
+  U-Boot-compatible **firmware image**.
+- `/uboot.html` is the separate bootloader-update interface. Do not open it
+  for routine recovery and do not upload firmware images there.
+- Never treat a download labelled "Uboot" in the download center as a
+  bootloader binary solely because of its label; confirm the vendor's exact
+  package type and intended UI.
+- Do not attempt U-Boot replacement without an exact GL-MT3600BE-specific
+  image, verified provenance/hash, and a documented independent recovery
+  route. This project does not currently authorize such an update.
+
+The normal debrick page explicitly lists GL-MT3600BE: blue LED flashes seven
+times, then becomes solid white. It instructs the user to visit the root
+`http://192.168.1.1/`, upload the U-Boot-compatible firmware, and wait about
+three minutes. It also warns that settings and installed plugins are removed.
+
+Sources:
+- Normal recovery: https://docs.gl-inet.com/router/en/4/faq/debrick/
+- Dangerous bootloader upgrade: https://docs.gl-inet.com/router/en/4/faq/upgrade_uboot_version/
