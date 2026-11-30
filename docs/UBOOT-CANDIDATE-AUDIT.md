@@ -53,6 +53,24 @@ These are author-described intentions, not independent validation of compatibili
 7. The helper script modifies the upstream ATF/U-Boot source tree and build.sh.
    It is a build preparation script, not a recovery script. It does not by
    itself establish a safe update or rollback path.
+8. Repository metadata at audit time: public, created 2026-10-01, latest
+   source commit 2026-10-01, no declared license, no releases and no published
+   binary downloads. Treat it as a technical reference, not a maintained vendor
+   support channel. Review licensing of the upstream and patch payload before
+   redistributing any derived source or binaries.
+9. The GitHub Actions workflow is `workflow_dispatch` only (manual trigger),
+   builds against the pinned upstream commit by default, and has a separate
+   `apply_only` mode. Its patch checks are textual grep checks, not runtime
+   hardware tests. The artifact-upload step uses `if: always()`, so the mere
+   presence of an Actions artifact must not be interpreted as a successful
+   build; inspect the job conclusion and build logs. The workflow does not
+   provide a device-side compatibility test, recovery validation, signed-image
+   verification report, or a verified rollback path.
+10. The U-Boot defconfig enables `CONFIG_MTK_UPGRADE_BL2_VERIFY` and
+    `CONFIG_MTK_UPGRADE_FIP_VERIFY`, while `CONFIG_MTK_UPGRADE_IMAGE_VERIFY`
+    is disabled. This is not enough to conclude what is cryptographically
+    verified: inspect the pinned upstream implementation and actual BL2/FIP
+    packaging before drawing conclusions about signature enforcement.
 
 ## Decision
 
